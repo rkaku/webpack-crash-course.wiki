@@ -1,3 +1,11 @@
+# Webpack
+
+yarn add live-server webpack-dev-server
+
+### yarn add live-server
+
+### yarn add webpack-dev-server
+
 # Images
 
 yarn add url-loader file-loader
