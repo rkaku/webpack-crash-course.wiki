@@ -28,8 +28,19 @@ yarn add babel-loader @babel-core @babel/preset-env @babel/preset-react react re
 
 # Utils
 
-yarn add mini-css-extract-plugin uglifyjs-webpack-plugin
+yarn add mini-css-extract-plugin uglifyjs-webpack-plugin optimize-css-assets-webpack-plugin eslint eslint-loader babel-eslint
 
 ### yarn add mini-css-extract-plugin
 
 ### yarn add uglifyjs-webpack-plugin
+
+### yarn add optimize-css-assets-webpack-plugin
+
+### yarn add eslint
+
+### yarn add eslint-loader
+
+### yarn add babel-eslint
+
+### yarn add 
+
