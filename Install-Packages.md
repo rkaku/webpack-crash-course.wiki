@@ -1,4 +1,12 @@
-# Css
+# Images
+
+yarn add url-loader file-loader
+
+### yarn add url-loader
+
+### yarn add file-loader
+
+# CSS
 
 yarn add css-loader style-loader
 
@@ -49,6 +57,3 @@ yarn add mini-css-extract-plugin uglifyjs-webpack-plugin optimize-css-assets-web
 ### yarn add eslint-loader
 
 ### yarn add babel-eslint
-
-### yarn add 
-
