@@ -28,4 +28,8 @@ yarn add babel-loader @babel-core @babel/preset-env @babel/preset-react react re
 
 ### yarn add html-webpack-plugin
 
-# 
+# Utils
+
+yarn add uglifyjs-webpack-plugin
+
+### yarn add uglifyjs-webpack-plugin
