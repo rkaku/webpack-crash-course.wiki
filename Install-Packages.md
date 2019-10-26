@@ -1,3 +1,11 @@
+# Css
+
+yarn add css-loader style-loader
+
+### yarn add css-loader
+
+### yarn add style-loader
+
 # Sass
 
 yarn add node-sass sass-loader
