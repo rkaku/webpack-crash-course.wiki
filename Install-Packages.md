@@ -1,12 +1,10 @@
-# Sass & CSS
+# Sass
 
-yarn add node-sass sass-loader mini-css-extract-plugin
+yarn add node-sass sass-loader
 
 ### yarn add node-sass
 
 ### yarn add sass-loader
-
-### yarn add mini-css-extract-plugin
 
 # React
 
@@ -30,6 +28,8 @@ yarn add babel-loader @babel-core @babel/preset-env @babel/preset-react react re
 
 # Utils
 
-yarn add uglifyjs-webpack-plugin
+yarn add mini-css-extract-plugin uglifyjs-webpack-plugin
+
+### yarn add mini-css-extract-plugin
 
 ### yarn add uglifyjs-webpack-plugin
