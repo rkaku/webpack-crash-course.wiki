@@ -1,10 +1,12 @@
-# Sass
+# Sass & CSS
 
-yarn add node-sass sass-loader
+yarn add node-sass sass-loader mini-css-extract-plugin
 
 ### yarn add node-sass
 
 ### yarn add sass-loader
+
+### yarn add mini-css-extract-plugin
 
 # React
 
@@ -25,3 +27,5 @@ yarn add babel-loader @babel-core @babel/preset-env @babel/preset-react react re
 ### yarn add html-loader
 
 ### yarn add html-webpack-plugin
+
+# 
