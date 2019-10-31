@@ -30,6 +30,42 @@ export default function ContainedButtons() {
 }
 ```
 
+# Outlined Buttons
+
+```jsx
+import React from 'react';
+import { makeStyles } from '@material-ui/core/styles';
+import Button from '@material-ui/core/Button';
+
+const useStyles = makeStyles(theme => ({
+  button: {
+    margin: theme.spacing(1),
+  },
+  input: {
+    display: 'none',
+  },
+}));
+
+export default function OutlinedButtons() {
+  const classes = useStyles();
+
+  return (
+    <div>
+      <Button variant="outlined" color="Primary" href="#outlined-buttons" className={classes.button}>
+        Default
+        Primary
+        Secondary
+        Disabled
+        Link
+      </Button>
+      <Button variant="outlined" color="inherit" className={classes.button}>
+        Inherit
+      </Button>
+    </div>
+  );
+}
+```
+
 # Routing
 
 ```jsx
