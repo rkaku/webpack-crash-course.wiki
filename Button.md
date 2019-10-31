@@ -30,6 +30,35 @@ export default function ContainedButtons() {
 }
 ```
 
+# Routing
+
+```jsx
+<Router>
+  <div>
+    <Button color="primary" component={Link1} to="/">
+      With prop forwarding
+    </Button>
+    <br />
+    <Button color="primary" component={Link2}>
+      Without prop forwarding
+    </Button>
+  </div>
+</Router>
+```
+# Link
+
+```jsx
+<Router>
+  <div>
+    <Link component={Link1} to="/">
+      With prop forwarding
+    </Link>
+    <br />
+    <Link component={Link2}>Without prop forwarding</Link>
+  </div>
+</Router>
+```
+
 # Link
 
 ```jsx
