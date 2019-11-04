@@ -484,7 +484,7 @@ export default function IconButtons() {
 }
 ```
 
-# Routing
+# Router Link Button
 
 ```jsx
 <Router>
@@ -500,21 +500,153 @@ export default function IconButtons() {
 </Router>
 ```
 
-# Link
+# Router Link
 
 ```jsx
-<Router>
-  <div>
-    <Link component={Link1} to="/">
-      With prop forwarding
-    </Link>
-    <br />
-    <Link component={Link2}>Without prop forwarding</Link>
-  </div>
-</Router>
+import React from 'react';
+import { MemoryRouter as Router } from 'react-router';
+import { Link as RouterLink } from 'react-router-dom';
+import Button from '@material-ui/core/Button';
+
+// The use of React.forwardRef will no longer be required for react-router-dom v6.
+// See https://github.com/ReactTraining/react-router/issues/6056
+const Link1 = React.forwardRef((props, ref) => <RouterLink innerRef={ref} {...props} />);
+
+const Link2 = React.forwardRef((props, ref) => (
+  <RouterLink innerRef={ref} to="/getting-started/installation/" {...props} />
+));
+
+export default function ButtonRouter() {
+  return (
+    <Router>
+      <div>
+        <Button color="primary" component={Link1} to="/">
+          With prop forwarding
+        </Button>
+        <br />
+        <Button color="primary" component={Link2}>
+          Without prop forwarding
+        </Button>
+      </div>
+    </Router>
+  );
+}
 ```
 
-# Link
+```jsx
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import React from 'react';
+import { MemoryRouter as Router } from 'react-router';
+import { Link as RouterLink } from 'react-router-dom';
+import Link from '@material-ui/core/Link';
+
+// The use of React.forwardRef will no longer be required for react-router-dom v6.
+// See https://github.com/ReactTraining/react-router/issues/6056
+const Link1 = React.forwardRef((props, ref) => <RouterLink innerRef={ref} {...props} />);
+
+const Link2 = React.forwardRef((props, ref) => (
+  <RouterLink innerRef={ref} to="/getting-started/installation/" {...props} />
+));
+
+export default function LinkRouter() {
+  return (
+    <Router>
+      <div>
+        <Link component={Link1} to="/">
+          With prop forwarding
+        </Link>
+        <br />
+        <Link component={Link2}>Without prop forwarding</Link>
+      </div>
+    </Router>
+  );
+}
+```
+
+```js
+import React from 'react';
+import PropTypes from 'prop-types';
+import { makeStyles } from '@material-ui/core/styles';
+import List from '@material-ui/core/List';
+import ListItem from '@material-ui/core/ListItem';
+import Paper from '@material-ui/core/Paper';
+import ListItemIcon from '@material-ui/core/ListItemIcon';
+import ListItemText from '@material-ui/core/ListItemText';
+import Divider from '@material-ui/core/Divider';
+import InboxIcon from '@material-ui/icons/Inbox';
+import DraftsIcon from '@material-ui/icons/Drafts';
+import Typography from '@material-ui/core/Typography';
+import { Route, MemoryRouter } from 'react-router';
+import { Link as RouterLink } from 'react-router-dom';
+```
+
+```jsx
+function ListItemLink(props) {
+  const { icon, primary, to } = props;
+
+  const renderLink = React.useMemo(
+    () =>
+      React.forwardRef((itemProps, ref) => (
+        // With react-router-dom@^6.0.0 use `ref` instead of `innerRef`
+        // See https://github.com/ReactTraining/react-router/issues/6056
+        <RouterLink to={to} {...itemProps} innerRef={ref} />
+      )),
+    [to],
+  );
+
+  return (
+    <li>
+      <ListItem button component={renderLink}>
+        {icon ? <ListItemIcon>{icon}</ListItemIcon> : null}
+        <ListItemText primary={primary} />
+      </ListItem>
+    </li>
+  );
+}
+
+ListItemLink.propTypes = {
+  icon: PropTypes.element,
+  primary: PropTypes.string.isRequired,
+  to: PropTypes.string.isRequired,
+};
+
+const useStyles = makeStyles({
+  root: {
+    width: 360,
+  },
+});
+```
+
+```jsx
+export default function ListRouter() {
+  const classes = useStyles();
+
+  return (
+    <MemoryRouter initialEntries={['/drafts']} initialIndex={0}>
+      <div className={classes.root}>
+        <Route>
+          {({ location }) => (
+            <Typography gutterBottom>Current route: {location.pathname}</Typography>
+          )}
+        </Route>
+        <Paper elevation={0}>
+          <List aria-label="main mailbox folders">
+            <ListItemLink to="/inbox" primary="Inbox" icon={<InboxIcon />} />
+            <ListItemLink to="/drafts" primary="Drafts" icon={<DraftsIcon />} />
+          </List>
+          <Divider />
+          <List aria-label="secondary mailbox folders">
+            <ListItemLink to="/trash" primary="Trash" />
+            <ListItemLink to="/spam" primary="Spam" />
+          </List>
+        </Paper>
+      </div>
+    </MemoryRouter>
+  );
+}
+```
+
+# Render Link
 
 ```jsx
 import { Link } from 'react-router-dom';
