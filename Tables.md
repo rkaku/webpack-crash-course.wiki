@@ -75,3 +75,29 @@ export default function SimpleTable() {
 # Dense Table
 
 ```js
+const useStyles = makeStyles(theme => ({
+  root: {
+    width: '100%',
+  },
+  paper: {
+    marginTop: theme.spacing(3),
+    width: '100%',
+    overflowX: 'auto',
+    marginBottom: theme.spacing(2),
+  },
+  table: {
+    minWidth: 650,
+  },
+}));
+```
+
+```jsx
+  return (
+    <div className={classes.root}>
+      <Paper className={classes.paper}>
+        <Table className={classes.table} size="small" aria-label="a dense table">
+```
+
+# Sort & Select
+
+# Customized tables
