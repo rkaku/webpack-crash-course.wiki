@@ -169,7 +169,6 @@ function a11yProps(index) {
 }
 ```
 
-
 ```js
 const useStyles = makeStyles(theme => ({
   root: {
@@ -483,12 +482,6 @@ export default function IconButtons() {
     </div>
   );
 }
-```
-
-# Custom Button
-
-```js
-
 ```
 
 # Routing
