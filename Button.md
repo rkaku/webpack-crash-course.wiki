@@ -113,22 +113,6 @@ export default function FloatingActionButtons() {
 }
 ```
 
-# Routing
-
-```jsx
-<Router>
-  <div>
-    <Button color="primary" component={Link1} to="/">
-      With prop forwarding
-    </Button>
-    <br />
-    <Button color="primary" component={Link2}>
-      Without prop forwarding
-    </Button>
-  </div>
-</Router>
-```
-
 # Enter Delay
 
 ```js
@@ -298,6 +282,229 @@ export default function FloatingActionButtonZoom() {
     </div>
   );
 }
+```
+
+# Size
+
+```js
+import React from 'react';
+import { makeStyles } from '@material-ui/core/styles';
+import Button from '@material-ui/core/Button';
+import Fab from '@material-ui/core/Fab';
+import IconButton from '@material-ui/core/IconButton';
+import AddIcon from '@material-ui/icons/Add';
+import DeleteIcon from '@material-ui/icons/Delete';
+import NavigationIcon from '@material-ui/icons/Navigation';
+import ArrowDownwardIcon from '@material-ui/icons/ArrowDownward';
+
+
+const useStyles = makeStyles(theme => ({
+  margin: {
+    margin: theme.spacing(1),
+  },
+  extendedIcon: {
+    marginRight: theme.spacing(1),
+  },
+}));
+```
+
+```jsx
+export default function ButtonSizes() {
+  const classes = useStyles();
+
+  return (
+    <div>
+
+      <div>
+        <Fab
+          variant="extended"
+          size="medium"
+          color="primary"
+          aria-label="add"
+          className={classes.margin}
+        >
+          <NavigationIcon className={classes.extendedIcon} />
+          Extended
+        </Fab>
+      </div>
+
+      <div>
+        <IconButton aria-label="delete" className={classes.margin} size="small">
+          <ArrowDownwardIcon fontSize="inherit" />
+        </IconButton>
+
+        <IconButton aria-label="delete" className={classes.margin}>
+          <DeleteIcon fontSize="large" />
+        </IconButton>
+      </div>
+
+    </div>
+  );
+}
+```
+
+# Label & Icon
+
+```js
+import React from 'react';
+import Button from '@material-ui/core/Button';
+import { makeStyles } from '@material-ui/core/styles';
+import DeleteIcon from '@material-ui/icons/Delete';
+import CloudUploadIcon from '@material-ui/icons/CloudUpload';
+import KeyboardVoiceIcon from '@material-ui/icons/KeyboardVoice';
+import Icon from '@material-ui/core/Icon';
+import SaveIcon from '@material-ui/icons/Save';
+
+
+const useStyles = makeStyles(theme => ({
+  button: {
+    margin: theme.spacing(1),
+  },
+}));
+
+```
+
+```jsx
+export default function IconLabelButtons() {
+  const classes = useStyles();
+
+  return (
+    <div>
+
+      <Button
+        variant="contained"
+        color="secondary"
+        className={classes.button}
+        startIcon={<DeleteIcon />}
+      >
+        Delete
+      </Button>
+
+      {/* This Button uses a Font Icon, see the installation instructions in the Icon component docs. */}
+      <Button
+        variant="contained"
+        color="primary"
+        className={classes.button}
+        endIcon={<Icon>send</Icon>}
+      >
+        Send
+      </Button>
+
+      <Button
+        variant="contained"
+        color="default"
+        className={classes.button}
+        startIcon={<CloudUploadIcon />}
+      >
+        Upload
+      </Button>
+
+      <Button
+        variant="contained"
+        disabled
+        color="secondary"
+        className={classes.button}
+        startIcon={<KeyboardVoiceIcon />}
+      >
+        Talk
+      </Button>
+
+      <Button
+        variant="contained"
+        color="primary"
+        size="large"
+        className={classes.button}
+        startIcon={<SaveIcon />}
+      >
+        Save
+      </Button>
+    </div>
+  );
+}
+```
+
+# Icon Button
+
+```js
+import React from 'react';
+import { makeStyles } from '@material-ui/core/styles';
+import IconButton from '@material-ui/core/IconButton';
+import DeleteIcon from '@material-ui/icons/Delete';
+import AlarmIcon from '@material-ui/icons/Alarm';
+import AddShoppingCartIcon from '@material-ui/icons/AddShoppingCart';
+import PhotoCamera from '@material-ui/icons/PhotoCamera';
+
+
+const useStyles = makeStyles(theme => ({
+  button: {
+    margin: theme.spacing(1),
+  },
+  input: {
+    display: 'none',
+  },
+}));
+```
+
+```jsx
+export default function IconButtons() {
+  const classes = useStyles();
+
+  return (
+    <div>
+
+      <IconButton className={classes.button} aria-label="delete">
+        <DeleteIcon />
+      </IconButton>
+
+      <IconButton className={classes.button} aria-label="delete" disabled color="primary">
+        <DeleteIcon />
+      </IconButton>
+
+      <IconButton color="secondary" className={classes.button} aria-label="add an alarm">
+        <AlarmIcon />
+      </IconButton>
+
+      <IconButton color="primary" className={classes.button} aria-label="add to shopping cart">
+        <AddShoppingCartIcon />
+      </IconButton>
+
+      <input accept="image/*" className={classes.input} id="icon-button-file" type="file" />
+      <label htmlFor="icon-button-file">
+        <IconButton
+          color="primary"
+          className={classes.button}
+          aria-label="upload picture"
+          component="span"
+        >
+          <PhotoCamera />
+        </IconButton>
+      </label>
+
+    </div>
+  );
+}
+```
+
+# Custom Button
+
+```js
+
+```
+
+# Routing
+
+```jsx
+<Router>
+  <div>
+    <Button color="primary" component={Link1} to="/">
+      With prop forwarding
+    </Button>
+    <br />
+    <Button color="primary" component={Link2}>
+      Without prop forwarding
+    </Button>
+  </div>
+</Router>
 ```
 
 # Link
