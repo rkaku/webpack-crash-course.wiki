@@ -98,7 +98,7 @@ export default function SimpleContainer() {
 - import Box from '@material-ui/core/Box';
 - Name	Type	Default	Description
 - children *	union: node | func
-- ボックスレンダー関数またはノード。
+ボックスレンダー関数またはノード。
 - clone	bool	false
 trueの場合、ボックスはその子DOM要素をリサイクルします。 内部的にはReact.cloneElementです。
 - component	union: string | func | object
