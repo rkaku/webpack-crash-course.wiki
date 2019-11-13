@@ -76,3 +76,30 @@ export default function SimpleContainer() {
 - typography	fontSize	fontSize	font-size	typography
 - typography	fontWeight	fontWeight	font-weight	typography
 - typography	textAlign	textAlign	text-align	none
+
+```jsx
+<Box component="span" m={1}>
+  <Button />
+</Box>
+```
+
+```jsx
+<Box color="text.primary" clone>
+  <Button />
+</Box>
+```
+
+```jsx
+<Box color="text.primary">
+  {props => <Button {...props} />}
+</Box>
+```
+
+- import Box from '@material-ui/core/Box';
+- Name	Type	Default	Description
+- children *	union: node | func
+- ボックスレンダー関数またはノード。
+- clone	bool	false
+trueの場合、ボックスはその子DOM要素をリサイクルします。 内部的にはReact.cloneElementです。
+- component	union: string | func | object
+'div'	ルートノードに使用されるコンポーネント。 DOM要素またはコンポーネントを使用する文字列。
