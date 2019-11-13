@@ -41,6 +41,16 @@ const useStyles = makeStyles(theme => ({
 # Middle Dividers
 
 ```js
+import React from 'react';
+import { makeStyles } from '@material-ui/core/styles';
+import Chip from '@material-ui/core/Chip';
+import Button from '@material-ui/core/Button';
+import Grid from '@material-ui/core/Grid';
+import Divider from '@material-ui/core/Divider';
+import Typography from '@material-ui/core/Typography';
+```
+
+```js
 const useStyles = makeStyles(theme => ({
   root: {
     width: '100%',
