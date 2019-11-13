@@ -54,21 +54,21 @@ export default function InsetList() {
       <Divider />
       <ListItem button>
         <ListItemIcon>
-          {/* <VpnKeyOutlinedIcon /> */}
+        <VpnKeyOutlinedIcon />
         </ListItemIcon>
         <ListItemText primary="Nonce" />
       </ListItem>
       <Divider variant="middle" />
       <ListItem button>
         <ListItemIcon>
-        {/* <AccessTimeOutlinedIcon /> */}
+        <AccessTimeOutlinedIcon />
         </ListItemIcon>
         <ListItemText primary="Time" />
       </ListItem>
       <Divider variant="middle" />
       <ListItem button>
         <ListItemIcon>
-          {/* <EnhancedEncryptionOutlinedIcon /> */}
+          <EnhancedEncryptionOutlinedIcon />
         </ListItemIcon>
         <ListItemText primary="Transaction" />
       </ListItem>
