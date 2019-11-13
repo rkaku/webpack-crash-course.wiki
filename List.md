@@ -26,7 +26,11 @@ import FormatBoldOutlinedIcon from '@material-ui/icons/FormatBoldOutlined';
 import MoodOutlinedIcon from '@material-ui/icons/MoodOutlined';
 import HomeOutlinedIcon from '@material-ui/icons/HomeOutlined';
 import EmailOutlinedIcon from '@material-ui/icons/EmailOutlined';
+```
 
+# Blochchain
+
+```jsx
 const useStyles = makeStyles(theme => ({
   root: {
     width: '100%',
@@ -74,101 +78,19 @@ export default function InsetList() {
       </ListItem>
       <Divider variant="middle" />
       <ListItem button>
-        {/* <EmailOutlinedIcon /> */}
         <ListItemText inset secondary="Alice Address" />
       </ListItem>
       <Divider component="li" variant="inset" />
       <ListItem button>
-        {/* <EmailOutlinedIcon /> */}
         <ListItemText inset secondary="Bob Address" />
       </ListItem>
       <Divider component="li" variant="inset" />
       <ListItem button>
-        {/* <AttachMoneyOutlinedIcon /> */}
         <ListItemText inset secondary="Value" />
       </ListItem>
       <Divider />
           </List>
           </Paper>
-      </Grid>
-    </Grid>
-  );
-}
-```
-
-# Blochchain
-
-```jsx
-import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import List from "@material-ui/core/List";
-import ListItem from "@material-ui/core/ListItem";
-import ListItemIcon from "@material-ui/core/ListItemIcon";
-import ListItemText from "@material-ui/core/ListItemText";
-import StarIcon from "@material-ui/icons/Star";
-import Divider from "@material-ui/core/Divider";
-import Paper from "@material-ui/core/Paper";
-import Grid from "@material-ui/core/Grid";
-
-const useStyles = makeStyles(theme => ({
-  root: {
-    width: "100%",
-    maxWidth: 360,
-    backgroundColor: theme.palette.background.paper
-  },
-  paper: {
-    height: 140,
-    width: 100
-  },
-  control: {
-    padding: theme.spacing(2)
-  }
-}));
-
-export default function InsetList() {
-  const classes = useStyles();
-
-  return (
-    <Grid container className={classes.root} spacing={2}>
-      <Grid item xs={12}>
-        <Paper className={classes.control}>
-          <List component="nav" className={classes.root} aria-label="contacts">
-            <Divider />
-            <ListItem button>
-              <ListItemIcon>
-                <StarIcon />
-              </ListItemIcon>
-              <ListItemText primary="Nonce" />
-            </ListItem>
-            <Divider variant="middle" />
-            <ListItem button>
-              <ListItemIcon>
-                <StarIcon />
-              </ListItemIcon>
-              <ListItemText primary="Signature" />
-            </ListItem>
-            <Divider variant="middle" />
-            <ListItem button>
-              <ListItemIcon>
-                <StarIcon />
-              </ListItemIcon>
-              <ListItemText primary="Transaction" />
-            </ListItem>
-            <Divider variant="middle" />
-            <ListItem button>
-              <ListItemText inset secondary="Alice Address" />
-            </ListItem>
-            <Divider component="li" variant="inset" />
-            <ListItem button>
-              <ListItemText inset secondary="Bob Address" />
-            </ListItem>
-            <Divider component="li" variant="inset" />
-            <ListItem button>
-              <ListItemText inset secondary="Value" />
-            </ListItem>
-            <Divider />
-          </List>
-        </Paper>
       </Grid>
     </Grid>
   );
