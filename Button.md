@@ -20,7 +20,7 @@ export default const React.useClipboard = () => {
   React.useEffect(() => {
     const clipboard = new Clipboard(buttonRef.current, {target: () => targetRef.current})
     clipboard.on("success", () => {handleSuccessMessage()})
-    clipboard.on("error", (e) => {})
+    clipboard.on("error", (e) => {console.log(e)})
     return () => {clipboard.destroy()}
   }, [])
 
