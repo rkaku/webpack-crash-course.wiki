@@ -2,6 +2,95 @@
 
 [従属関係](https://material-ui.com/ja/guides/composition/#button)
 
+# Start Button
+
+```jsx
+/** @jsx jsx */
+import { jsx, css } from '@emotion/core';
+import Button from '@material-ui/core/Button';
+import Fab from '@material-ui/core/Fab';
+import { makeStyles } from '@material-ui/core/styles';
+
+
+const useStyles = makeStyles(theme => ({
+  margin: {
+    margin: theme.spacing(1),
+  },
+  extendedIcon: {
+    marginRight: theme.spacing(1),
+  },
+}));
+
+export default function EmotionCSS() {
+  const classes = useStyles();
+  return (
+    <div>
+      <Fab
+         css={css`
+         background: linear-gradient(45deg, #fe6b8b 30%, #ff8e53 90%);
+         border-radius: 3px;
+         border: 0;
+         color: white;
+         height: 48px;
+         padding: 0 30px;
+         box-shadow: 0 3px 5px 2px rgba(255, 105, 135, 0.3);
+
+         & .MuiButton-label {
+           color: papayawhip;
+         }
+       `}
+          variant="extended"
+          size="large"
+          color="primary"
+          aria-label="add"
+          className={classes.margin}
+        >
+          Getting Started
+        </Fab>
+      <Fab
+         css={css`
+         background: linear-gradient(45deg, #fe6b8b 30%, #ff8e53 90%);
+         border-radius: 3px;
+         border: 0;
+         color: white;
+         height: 48px;
+         padding: 0 30px;
+         box-shadow: 0 3px 5px 2px rgba(255, 105, 135, 0.3);
+
+         & .MuiButton-label {
+           color: papayawhip;
+         }
+       `}
+          variant="extended"
+          size="medium"
+          color="primary"
+          aria-label="add"
+          className={classes.margin}
+        >
+          Getting Started
+        </Fab>
+      <Button
+        css={css`
+          background: linear-gradient(45deg, #fe6b8b 30%, #ff8e53 90%);
+          border-radius: 3px;
+          border: 0;
+          color: white;
+          height: 48px;
+          padding: 0 30px;
+          box-shadow: 0 3px 5px 2px rgba(255, 105, 135, 0.3);
+
+          & .MuiButton-label {
+            color: papayawhip;
+          }
+        `}
+      >
+        Getting Started
+      </Button>
+    </div>
+  );
+}
+```
+
 # Mining Button
 
 ```jsx
