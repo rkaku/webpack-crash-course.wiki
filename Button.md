@@ -2,8 +2,31 @@
 
 [従属関係](https://material-ui.com/ja/guides/composition/#button)
 
-# Clip Button
+# Clipboard
 
+```js
+import React from "react"
+import Clipboard from "clipboard"
+
+export default const React.useClipboard = () => {
+  const buttonRef = React.useRef(null)
+  const targetRef = React.useRef(null)
+  const [isCopied, setIsCopied] = React.useState(false)
+  const handleSuccessMessage = React.useCallback(() => {
+    setIsCopied(true)
+    setTimeout(() => {setIsCopied(false)}, 1234)
+  }, [])
+
+  React.useEffect(() => {
+    const clipboard = new Clipboard(buttonRef.current, {target: () => targetRef.current})
+    clipboard.on("success", () => {handleSuccessMessage()})
+    clipboard.on("error", (e) => {})
+    return () => {clipboard.destroy()}
+  }, [])
+
+  return [buttonRef, targetRef, isCopied]
+}
+```
 
 # Start Button
 
