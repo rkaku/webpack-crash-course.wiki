@@ -8,22 +8,19 @@
 import React from "react"
 import Clipboard from "clipboard"
 
-export default const React.useClipboard = () => {
+export default function useClipboard() {
   const buttonRef = React.useRef(null)
   const targetRef = React.useRef(null)
   const [isCopied, setIsCopied] = React.useState(false)
   const handleSuccessMessage = React.useCallback(() => {
     setIsCopied(true)
-    setTimeout(() => {setIsCopied(false)}, 1234)
+    setTimeout(() => setIsCopied(false), 1234)
   }, [])
-
   React.useEffect(() => {
     const clipboard = new Clipboard(buttonRef.current, {target: () => targetRef.current})
-    clipboard.on("success", () => {handleSuccessMessage()})
-    clipboard.on("error", (e) => {console.log(e)})
+    clipboard.on("success", () => handleSuccessMessage())
     return () => {clipboard.destroy()}
   }, [])
-
   return [buttonRef, targetRef, isCopied]
 }
 ```
