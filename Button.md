@@ -2,6 +2,38 @@
 
 [従属関係](https://material-ui.com/ja/guides/composition/#button)
 
+# Click Button
+
+```jsx
+// import { makeStyles } from '@material-ui/core/styles';
+import Fab from '@material-ui/core/Fab';
+import CopyToClipboard from "./CopyToClipboard";
+
+
+//   const useStyles = makeStyles(theme => ({
+//   fab: {
+//     margin: theme.spacing(2),
+//   },
+// }));
+
+  return (
+      <CopyToClipboard>
+        {({ copy }) => (
+          <div>
+            <Fab
+              size="medium"
+              aria-label="copy"
+              // className={classes.fab}
+              onClick={() => copy("event.target.value")}
+            >
+            COPY
+          </Fab>
+        </div>
+        )}
+      </CopyToClipboard>
+  )
+```
+
 # Start Button
 
 ```jsx
