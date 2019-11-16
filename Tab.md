@@ -1,3 +1,43 @@
+# Bottom
+
+```jsx
+import React from 'react';
+import { makeStyles } from '@material-ui/core/styles';
+import BottomNavigation from '@material-ui/core/BottomNavigation';
+import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
+import HomeOutlinedIcon from '@material-ui/icons/HomeOutlined';
+import PetsOutlinedIcon from '@material-ui/icons/PetsOutlined';
+import FormatBoldOutlinedIcon from '@material-ui/icons/FormatBoldOutlined';
+import AttachMoneyOutlinedIcon from '@material-ui/icons/AttachMoneyOutlined';
+
+const useStyles = makeStyles({
+  root: {
+    width: 690,
+  },
+});
+
+export default function SimpleBottomNavigation() {
+  const classes = useStyles();
+  const [value, setValue] = React.useState(0);
+
+  return (
+    <BottomNavigation
+      value={value}
+      onChange={(event, newValue) => {
+        setValue(newValue);
+      }}
+      showLabels
+      className={classes.root}
+    >
+      <BottomNavigationAction label="Home" icon={<HomeOutlinedIcon />} />
+      <BottomNavigationAction label="Wallet" icon={<AttachMoneyOutlinedIcon />} />
+      <BottomNavigationAction label="Transaction Pool" icon={<PetsOutlinedIcon />} />
+      <BottomNavigationAction label="Blockchain" icon={<FormatBoldOutlinedIcon />} />
+    </BottomNavigation>
+  );
+}
+```
+
 # Simple
 
 ```js
